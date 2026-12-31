@@ -1,0 +1,43 @@
+name: emagazine_special_page
+version: 1.0.0
+title: Trang đặc biệt e-magazine
+description: Thiết kế trang đặc biệt e-magazine động, mọi chủ đề, từ yêu cầu ngắn, nội dung thô, bộ ảnh hoặc một trang báo.
+language: [vi, en]
+license: MIT
+author: Vietnam Enterprise Community Development Co., Ltd. (VBC)
+repository: https://github.com/vbc-official/emagazine-special-page-skill
+entry: SKILL.md
+triggers:
+  - e-magazine
+  - trang đặc biệt
+  - special page
+  - longform
+  - trang tương tác
+  - nhìn lại năm
+inputs:
+  any_of:
+    - {id: yeu_cau, title: Vài dòng yêu cầu}
+    - {id: noi_dung, title: Nội dung thô}
+    - {id: anh, title: Bộ hình ảnh}
+    - {id: trang_bao, title: Link một trang báo}
+outputs:
+  - Một file HTML và thư mục ảnh đi kèm
+  - Bản tiếng Anh song song
+  - Ảnh chia sẻ 1200x630 và ảnh Story 1080x1920
+  - Sổ dữ kiện để biên tập viên duyệt
+page_types: [chan_dung, thuong_hieu, lich_su_to_chuc, nhin_lai_nam]
+rules:
+  chapters: {min: 5, max: 8}
+  interactions: {min: 3, max: 5}
+  image_credit: required
+  source_list: required
+  body_links: forbidden
+  headline_case: sentence
+  deploy: {requires_approval: true, backup: false}
+files:
+  references: [references/page-types.md, references/modules.md]
+  template: templates/special-page.html
+  fact_ledger: templates/fact-ledger.csv
+  validate: scripts/validate.py
+  images: scripts/images.py
+  deploy: scripts/deploy.py
